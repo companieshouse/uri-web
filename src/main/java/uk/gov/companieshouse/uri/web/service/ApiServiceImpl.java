@@ -25,7 +25,6 @@ public class ApiServiceImpl implements ApiService {
     
     private static final String FAILED_COMPANY_PROFILE_PREFIX = "Failed to get company profile from: ";
     private static final String FAILED_CHARGES_PREFIX = "Failed to get charges from: ";
-    private static final String FAILED_SUFFIX = ", due to exception:";
     
     @Value("${chs.api.key}")
     private String chsApiKey;
@@ -52,10 +51,10 @@ public class ApiServiceImpl implements ApiService {
             if (e.getStatusCode() == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
                 throw new CompanyNotFoundException("Error retrieving company profile", e);
             }
-            logger.debug(FAILED_COMPANY_PROFILE_PREFIX + uri + FAILED_SUFFIX + e);
+            logger.error(FAILED_COMPANY_PROFILE_PREFIX + uri, e);
             throw new ServiceException("Error retrieving company profile", e);
         } catch (URIValidationException e) {
-            logger.debug(FAILED_COMPANY_PROFILE_PREFIX + uri + FAILED_SUFFIX + e);
+            logger.error(FAILED_COMPANY_PROFILE_PREFIX + uri, e);
             throw new ServiceException("Invalid URI for company resource", e);
         }
     }
@@ -75,10 +74,10 @@ public class ApiServiceImpl implements ApiService {
                 // still return the company profile data without the mortgages.
                 return null;
             }
-            logger.debug(FAILED_CHARGES_PREFIX + uri + FAILED_SUFFIX + e);
+            logger.error(FAILED_CHARGES_PREFIX + uri, e);
             throw new ServiceException("Error retrieving charges", e);
         } catch (URIValidationException e) {
-            logger.debug(FAILED_CHARGES_PREFIX + uri + FAILED_SUFFIX + e);
+            logger.error(FAILED_CHARGES_PREFIX + uri, e);
             throw new ServiceException("Invalid URI for charges resource", e);
         }
     }
